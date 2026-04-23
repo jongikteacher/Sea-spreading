@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>해저확장설: 고지자기 줄무늬 시각화</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.onerror = function(msg, url, lineNo, columnNo, error) {
+      window.onload = function() {
+        var header = document.querySelector('h1');
+        if (header) {
+          header.innerHTML = "<span style='color:red; font-size:16px;'>치명적 에러: " + msg + " (줄: " + lineNo + ")</span>";
+        } else {
+          alert("에러: " + msg);
+        }
+      };
+      return false;
+    };
+  </script>
+</head>
+<body>
+  <div class="app-container">
+    <header class="header">
+      <h1>고지자기 줄무늬 시각화</h1>
+      <p>해령에서 생성되는 마그마와 지구 자기장 역전에 의한 대칭적 줄무늬 형성</p>
+    </header>
+
+    <main class="main-content">
+      <div class="canvas-container" id="canvasContainer">
+        <canvas id="simulationCanvas"></canvas>
+      </div>
+
+      <div class="legend">
+        <div class="legend-item">
+          <div class="color-box color-normal"></div>
+          <span>정자극기 (Normal)</span>
+        </div>
+        <div class="legend-item">
+          <div class="color-box color-reversed"></div>
+          <span>역자극기 (Reversed)</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="control-group">
+          <label>현재 지구 자기장 상태</label>
+          <button id="btnPolarity" class="btn-toggle normal">
+            정자극기 (N극이 북쪽)
+          </button>
+        </div>
+
+        <div class="control-group">
+          <label id="speedLabel">확장 속도 (Speed: 1x)</label>
+          <input type="range" id="speedSlider" class="slider" min="0.1" max="3" step="0.1" value="1">
+        </div>
+
+        <div class="control-group">
+          <label>시뮬레이션 제어</label>
+          <div class="btn-group">
+            <button id="btnPlayPause" class="btn-toggle secondary">재생</button>
+            <button id="btnReset" class="btn-toggle danger">초기화</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

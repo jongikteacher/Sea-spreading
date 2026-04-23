@@ -1,0 +1,36 @@
+:root {
+  --bg-color: #f8fafc; /* 밝고 부드러운 배경색 */
+  --surface-color: #ffffff;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  
+  --color-normal: #ea580c; /* 정자극기: 따뜻한 오렌지 계열 */
+  --color-reversed: #0284c7; /* 역자극기: 차분한 블루 계열 */
+  --color-magma: #ef4444; /* 마그마: 붉은색 */
+  
+  --border-radius: 12px;
+  --box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+#root {
+  width: 100%;
+  max-width: 1200px;
+  padding: 20px;
+}
